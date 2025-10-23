@@ -1,0 +1,17 @@
+class Solution {
+public:
+    vector<vector<int>> merge(vector<vector<int>>& inte) {
+        sort(inte.begin(),inte.end());
+        vector<vector<int>> ans;
+        ans.push_back(inte[0]);
+        for(int i=1;i<inte.size();i++){
+            if(ans.back()[1]>=inte[i][0]){
+                ans.back()[1] = max(ans.back()[1],inte[i][1]);
+            }
+            else{
+                ans.push_back(inte[i]);
+            }
+        }
+        return ans;
+    }
+};
